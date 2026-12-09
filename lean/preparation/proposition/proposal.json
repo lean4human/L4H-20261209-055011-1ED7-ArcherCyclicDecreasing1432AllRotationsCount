@@ -1,0 +1,115 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a^\\circ_{n,k}(1432)$ count permutations $\\pi$ of $\\{1,\\ldots,n\\}$ that consist of a single $n$-cycle, avoid $\\delta_k=k(k-1)\\cdots 21$ in the one-line word $\\pi(1)\\cdots\\pi(n)$, and avoid $1432$ in every cyclic rotation of their cycle word. The cycle word is $(1,\\pi(1),\\ldots,\\pi^{n-1}(1))$.",
+      "id": "directed-single-cycle",
+      "lean_fragment": "/-- The cycle word beginning at `start`, with zero-based positions and labels. -/\ndef ArcherCyclic1432.cycleWord {n : ℕ} (π : Equiv.Perm (Fin n)) (start : Fin n) :\n    Fin n → Fin n :=\n  fun i => ((π : Fin n → Fin n)^[i.val]) start\n\n/-- The orbit visits every label in the first `n` positions. -/\ndef ArcherCyclic1432.IsSingleCycle {n : ℕ} (π : Equiv.Perm (Fin n)) : Prop :=\n  ∀ x y : Fin n, ∃ i : Fin n, cycleWord π x i = y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "## Definitions and assumptions\n\nPatterns are classical. An occurrence uses strictly increasing positions, with arbitrary gaps, and the selected values have the specified relative order. For $1432$ the four selected values $(a,b,c,d)$ satisfy $a<d<c<b$. All $n$ starting points of the directed cycle are tested, and each eligible permutation contributes once. The pattern of length one occurs in every nonempty word, and $\\mathbf{1}_{\\{n=1\\}}$ equals one exactly when $n=1$. Take $\\binom{n}{3}=0$ for $n<3$.",
+      "id": "classical-one-line-decrease",
+      "lean_fragment": "/-- A decreasing pattern is a strictly decreasing subsequence of the one-line word. -/\ndef ArcherCyclic1432.AvoidsDecreasing {n : ℕ} (π : Equiv.Perm (Fin n)) (k : ℕ) : Prop :=\n  ¬ ∃ i : Fin k → Fin n, StrictMono i ∧ StrictAnti (fun j => π (i j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "## Definitions and assumptions\n\nPatterns are classical. An occurrence uses strictly increasing positions, with arbitrary gaps, and the selected values have the specified relative order. For $1432$ the four selected values $(a,b,c,d)$ satisfy $a<d<c<b$. All $n$ starting points of the directed cycle are tested, and each eligible permutation contributes once. The pattern of length one occurs in every nonempty word, and $\\mathbf{1}_{\\{n=1\\}}$ equals one exactly when $n=1$. Take $\\binom{n}{3}=0$ for $n<3$.",
+      "id": "all-rotations-and-ranks",
+      "lean_fragment": "/-- Reading the cycle from any label gives a rotation. In an occurrence of 1432,\nthe four entries at increasing positions have ranks 1, 4, 3, 2. -/\ndef ArcherCyclic1432.Avoids1432InEveryRotation {n : ℕ} (π : Equiv.Perm (Fin n)) : Prop :=\n  ∀ start a b c d : Fin n, a < b → b < c → c < d →\n    let w := cycleWord π start\n    ¬ (w a < w d ∧ w d < w c ∧ w c < w b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a^\\circ_{n,k}(1432)$ count permutations $\\pi$ of $\\{1,\\ldots,n\\}$ that consist of a single $n$-cycle, avoid $\\delta_k=k(k-1)\\cdots 21$ in the one-line word $\\pi(1)\\cdots\\pi(n)$, and avoid $1432$ in every cyclic rotation of their cycle word. The cycle word is $(1,\\pi(1),\\ldots,\\pi^{n-1}(1))$.\n\nDetermine $a^\\circ_{n,k}(1432)$ for all positive integers $n$ and $k$. The Lean target asks for the following candidate closed form for the enumeration, with $m=\\max\\{0,n-2\\}$.",
+      "id": "count-and-positive-parameters",
+      "lean_fragment": "/-- The count denoted by `a°_{n,k}(1432)` in the paper. Each permutation is counted once. -/\nnoncomputable def ArcherCyclic1432.count (n k : ℕ) : ℕ :=\n  Nat.card {π : Equiv.Perm (Fin n) //\n    IsSingleCycle π ∧ AvoidsDecreasing π k ∧ Avoids1432InEveryRotation π}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "0 & k=1,\\\\\n\\mathbf{1}_{\\{n=1\\}} & k=2,\\\\",
+      "id": "length-one-and-two",
+      "lean_fragment": "def ArcherCyclic1432.formula (n k : ℕ) : ℕ :=\n  match k with\n  | 0 | 1 => 0\n  | 2 => if n = 1 then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1+\\left\\lceil m^2/2\\right\\rceil & k=3,\\\\\n1 & k=4,\\ n\\le 2,\\\\\n2^{n-1}-\\left\\lceil 3m/2\\right\\rceil & k=4,\\ n\\ge 3,\\\\",
+      "id": "length-three-and-four-candidate",
+      "lean_fragment": "  | 3 => 1 + ((n - 2) ^ 2 + 1) / 2\n  | 4 => if n ≤ 2 then 1 else 2 ^ (n - 1) - (3 * (n - 2) + 1) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2^n+1-2n-\\binom{n}{3} & k\\ge 5.\n\\end{cases}\n$$\n\n## Source or original work\n\nKassie Archer, Ethan Borsh, Jensen Bridges, Christina Graves and Millie Jeske, Pattern-restricted cyclic permutations with a pattern-restricted cycle form, arXiv:2408.15000v1 (2024). Section 4, Open Questions, p. 15, second question in the first paragraph, ending “with the exception of τ = 1432, which also remains open.” Section 3, p. 13, defines the counts and gives the equivalent representative τ = 1234.",
+      "id": "large-k-candidate-and-full-equality",
+      "lean_fragment": "  | _ => 2 ^ n + 1 - (2 * n + n.choose 3)\n\n/-- Archer, Borsh, Bridges, Graves and Jeske, arXiv:2408.15000v1, §4, second open question.\nThe candidate gives an explicit value for every positive pair `(n, k)`. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n k : ℕ, 1 ≤ n → 1 ≤ k → ArcherCyclic1432.count n k = ArcherCyclic1432.formula n k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1374fbacd9d53245e8c85647ca1477e28ef75005",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target asks whether an explicit candidate closed form gives the exact count for every positive cycle length and every positive decreasing-pattern length.",
+      "credit": "Kassie Archer, Ethan Borsh, Jensen Bridges, Christina Graves and Millie Jeske pose the enumeration in §4, p. 15. The displayed simultaneous formula is a candidate formulated for this entry. The fixed TrureTuring references supply the circular-only count.",
+      "motivation": "Section 4 of arXiv:2408.15000v1 leaves the simultaneous enumeration with circular 1432 avoidance open. The one-line decreasing-pattern restriction refines the known circular class by the length of the longest decreasing subsequence.",
+      "statement": "Let $a^\\circ_{n,k}(1432)$ count permutations $\\pi$ of $\\{1,\\ldots,n\\}$ that consist of a single $n$-cycle, avoid $\\delta_k=k(k-1)\\cdots 21$ in the one-line word $\\pi(1)\\cdots\\pi(n)$, and avoid $1432$ in every cyclic rotation of their cycle word. The cycle word is $(1,\\pi(1),\\ldots,\\pi^{n-1}(1))$.\n\nDetermine $a^\\circ_{n,k}(1432)$ for all positive integers $n$ and $k$. The Lean target asks for the following candidate closed form for the enumeration, with $m=\\max\\{0,n-2\\}$.\n\n$$\na^\\circ_{n,k}(1432)=\n\\begin{cases}\n0 & k=1,\\\\\n\\mathbf{1}_{\\{n=1\\}} & k=2,\\\\\n1+\\left\\lceil m^2/2\\right\\rceil & k=3,\\\\\n1 & k=4,\\ n\\le 2,\\\\\n2^{n-1}-\\left\\lceil 3m/2\\right\\rceil & k=4,\\ n\\ge 3,\\\\\n2^n+1-2n-\\binom{n}{3} & k\\ge 5.\n\\end{cases}\n$$",
+      "title": "Cyclic permutations avoiding a decreasing pattern in one-line notation and 1432 in every cycle rotation"
+    },
+    "zh": {
+      "contribution": "冻结目标给出一套候选分段闭式，要求核实它是否对每个正循环长度和每个正递减模式长度都给出准确计数。",
+      "credit": "Kassie Archer、Ethan Borsh、Jensen Bridges、Christina Graves 和 Millie Jeske 在第 4 节第 15 页提出原计数问题。候选闭式由本站条目提出。固定 TrureTuring 引文给出只施加循环条件的计数。",
+      "motivation": "固定预印本第 4 节留下循环规避 1432 且单行表示规避递减模式的计数问题。单行条件按最长递减子序列长度细分循环规避类。",
+      "statement": "令 $a^\\circ_{n,k}(1432)$ 为 $\\{1,\\ldots,n\\}$ 上满足下列条件的置换 $\\pi$ 的个数。$\\pi$ 由一个长度为 $n$ 的循环构成，单行表示 $\\pi(1)\\cdots\\pi(n)$ 规避递减模式 $\\delta_k=k(k-1)\\cdots 21$，且循环表示 $(1,\\pi(1),\\ldots,\\pi^{n-1}(1))$ 的每个循环旋转都规避 $1432$。\n\n求所有正整数 $n,k$ 对应的 $a^\\circ_{n,k}(1432)$。Lean 目标采用以下候选闭式，其中 $m=\\max\\{0,n-2\\}$。\n\n$$\na^\\circ_{n,k}(1432)=\n\\begin{cases}\n0 & k=1,\\\\\n\\mathbf{1}_{\\{n=1\\}} & k=2,\\\\\n1+\\left\\lceil m^2/2\\right\\rceil & k=3,\\\\\n1 & k=4,\\ n\\le 2,\\\\\n2^{n-1}-\\left\\lceil 3m/2\\right\\rceil & k=4,\\ n\\ge 3,\\\\\n2^n+1-2n-\\binom{n}{3} & k\\ge 5.\n\\end{cases}\n$$",
+      "title": "枚举单行表示规避递减模式且循环表示的每个旋转都规避 1432 的循环置换"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-055011-1ED7-ArcherCyclicDecreasing1432AllRotationsCount",
+  "review_scope": {
+    "boundary_cases": "For n = 1 the unique identity is a cycle, while k = 1 is forbidden for any positive n. An inversion-free single cycle exists only at n = 1 and 1432 cannot occur when n < 4.",
+    "correspondence": {
+      "conclusion": "The frozen proposition asks whether the given candidate value equals the exact cardinality a°_{n,k}(1432) for every positive n and k.",
+      "correspondence": "Increasing position maps and decreasing images encode δ_k. The strict chain across four chosen values encodes 1432. A single orbit makes the quantification over labels equivalent to all rotations.",
+      "definitions": "Section 1 defines permutations, one-line notation, single cycles and ordinary subsequence avoidance. Fin n shifts labels by one, and the iterates of π read the directed orbit.",
+      "hypotheses": "Positive n and k are the numerical parameters. The counted bijections must have one orbit, avoid δ_k in one-line notation, and avoid 1432 from every starting label.",
+      "reviewer": "site-review-qOohVNWwRCTLI59X-idFFjgZ3rzARBrL9RtvSLIavyE",
+      "scope": "The exact enumeration is the second open question in §4. The fixed canonical-cycle 321 problem and the three fixed 1324 sequence conjectures concern different conditions. The candidate closed form belongs to this entry.",
+      "source_statement": "The end of the first paragraph of §4, p. 15, asks for the 1432 exception of §3. Section 3, p. 13, defines a°_{n,k} with all cyclic rotations and identifies the 1234 representative."
+    },
+    "dependencies": "The frozen Lean input uses Mathlib for finite permutations, iteration, finite cardinality and binomial coefficients. The cited fixed TrureTuring declarations justify the circular count once the one-line restriction is absent.",
+    "domains": "Both n and k range over positive naturals. The paper's labels and positions from 1 to n correspond in their order to the elements of Fin n.",
+    "nonvacuity": "The ascending rooted cycle qualifies for every positive n and k ≥ 3, since the cycle is circularly increasing and its one-line word has decreasing subsequences of length at most two.",
+    "preparer": "site-publication-1374fbacd9d53245e8c85647ca1477e28ef75005",
+    "reviewer": "site-review-qOohVNWwRCTLI59X-idFFjgZ3rzARBrL9RtvSLIavyE",
+    "source_sha256": "987cc27df377025583eb4222426057bf5568ee1101ede3ef65a2ea0170b7f789",
+    "target_digest": "7c4056f868968b603d07f9de48206a831abd1f04d6ee08326391776518cbc8d5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kassie Archer",
+      "Ethan Borsh",
+      "Jensen Bridges",
+      "Christina Graves",
+      "Millie Jeske"
+    ],
+    "locator": "Section 4, Open Questions, p. 15, second question in the first paragraph, ending “with the exception of τ = 1432, which also remains open.” Section 3, p. 13, defines the counts and gives the equivalent representative τ = 1234.",
+    "path": "README.md",
+    "prior_credit": "Archer, Borsh, Bridges, Graves and Jeske ask in §4 for the count for every length of the decreasing pattern. The displayed simultaneous enumeration is a candidate formulated for this entry. The two cited TrureTuring results give the count after dropping the one-line restriction. The one-line decreasing subsequence bound and its refinements are the remaining proof obligations for this candidate.",
+    "revision": "1374fbacd9d53245e8c85647ca1477e28ef75005",
+    "sha256": "987cc27df377025583eb4222426057bf5568ee1101ede3ef65a2ea0170b7f789"
+  },
+  "source_digest": "987cc27df377025583eb4222426057bf5568ee1101ede3ef65a2ea0170b7f789",
+  "sources": {
+    "README.md": {
+      "sha256": "987cc27df377025583eb4222426057bf5568ee1101ede3ef65a2ea0170b7f789"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Fintype.Perm\nimport Mathlib.Data.Nat.Choose.Basic\nimport Mathlib.Logic.Function.Iterate\nimport Mathlib.SetTheory.Cardinal.Finite\n\n/-- The cycle word beginning at `start`, with zero-based positions and labels. -/\ndef ArcherCyclic1432.cycleWord {n : ℕ} (π : Equiv.Perm (Fin n)) (start : Fin n) :\n    Fin n → Fin n :=\n  fun i => ((π : Fin n → Fin n)^[i.val]) start\n\n/-- The orbit visits every label in the first `n` positions. -/\ndef ArcherCyclic1432.IsSingleCycle {n : ℕ} (π : Equiv.Perm (Fin n)) : Prop :=\n  ∀ x y : Fin n, ∃ i : Fin n, cycleWord π x i = y\n\n/-- A decreasing pattern is a strictly decreasing subsequence of the one-line word. -/\ndef ArcherCyclic1432.AvoidsDecreasing {n : ℕ} (π : Equiv.Perm (Fin n)) (k : ℕ) : Prop :=\n  ¬ ∃ i : Fin k → Fin n, StrictMono i ∧ StrictAnti (fun j => π (i j))\n\n/-- Reading the cycle from any label gives a rotation. In an occurrence of 1432,\nthe four entries at increasing positions have ranks 1, 4, 3, 2. -/\ndef ArcherCyclic1432.Avoids1432InEveryRotation {n : ℕ} (π : Equiv.Perm (Fin n)) : Prop :=\n  ∀ start a b c d : Fin n, a < b → b < c → c < d →\n    let w := cycleWord π start\n    ¬ (w a < w d ∧ w d < w c ∧ w c < w b)\n\n/-- The count denoted by `a°_{n,k}(1432)` in the paper. Each permutation is counted once. -/\nnoncomputable def ArcherCyclic1432.count (n k : ℕ) : ℕ :=\n  Nat.card {π : Equiv.Perm (Fin n) //\n    IsSingleCycle π ∧ AvoidsDecreasing π k ∧ Avoids1432InEveryRotation π}\n\n/-- Candidate closed form for the open enumeration question, for positive n and k. -/\ndef ArcherCyclic1432.formula (n k : ℕ) : ℕ :=\n  match k with\n  | 0 | 1 => 0\n  | 2 => if n = 1 then 1 else 0\n  | 3 => 1 + ((n - 2) ^ 2 + 1) / 2\n  | 4 => if n ≤ 2 then 1 else 2 ^ (n - 1) - (3 * (n - 2) + 1) / 2\n  | _ => 2 ^ n + 1 - (2 * n + n.choose 3)\n\n/-- Archer, Borsh, Bridges, Graves and Jeske, arXiv:2408.15000v1, §4, second open question.\nThe candidate gives an explicit value for every positive pair `(n, k)`. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n k : ℕ, 1 ≤ n → 1 ≤ k → ArcherCyclic1432.count n k = ArcherCyclic1432.formula n k\n",
+    "state": "preparing",
+    "target_digest": "7c4056f868968b603d07f9de48206a831abd1f04d6ee08326391776518cbc8d5"
+  },
+  "target_id": "proposition"
+}

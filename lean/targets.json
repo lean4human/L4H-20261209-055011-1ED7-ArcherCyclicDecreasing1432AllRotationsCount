@@ -24,6 +24,30 @@
           "value": "该计数刻画单行表示的最长递减子序列长度上界如何细分循环规避 1432 的置换类，并补全原文第 3 节按对称性归并后的长度四模式情形。"
         }
       },
+      "review": {
+        "boundary_cases": "For n = 1 the unique identity is a cycle, while k = 1 is forbidden for any positive n. An inversion-free single cycle exists only at n = 1 and 1432 cannot occur when n < 4.",
+        "correspondence": {
+          "conclusion": "The frozen proposition asks whether the given candidate value equals the exact cardinality a°_{n,k}(1432) for every positive n and k.",
+          "correspondence": "Increasing position maps and decreasing images encode δ_k. The strict chain across four chosen values encodes 1432. A single orbit makes the quantification over labels equivalent to all rotations.",
+          "definitions": "Section 1 defines permutations, one-line notation, single cycles and ordinary subsequence avoidance. Fin n shifts labels by one, and the iterates of π read the directed orbit.",
+          "hypotheses": "Positive n and k are the numerical parameters. The counted bijections must have one orbit, avoid δ_k in one-line notation, and avoid 1432 from every starting label.",
+          "reviewer": "site-review-qOohVNWwRCTLI59X-idFFjgZ3rzARBrL9RtvSLIavyE",
+          "scope": "The exact enumeration is the second open question in §4. The fixed canonical-cycle 321 problem and the three fixed 1324 sequence conjectures concern different conditions. The candidate closed form belongs to this entry.",
+          "source_statement": "The end of the first paragraph of §4, p. 15, asks for the 1432 exception of §3. Section 3, p. 13, defines a°_{n,k} with all cyclic rotations and identifies the 1234 representative."
+        },
+        "dependencies": "The frozen Lean input uses Mathlib for finite permutations, iteration, finite cardinality and binomial coefficients. The cited fixed TrureTuring declarations justify the circular count once the one-line restriction is absent.",
+        "domains": "Both n and k range over positive naturals. The paper's labels and positions from 1 to n correspond in their order to the elements of Fin n.",
+        "evidence": {
+          "audit_sha256": "c4bfff691bed207825356b351928fa83530cd3154f8d96ce95a0f442652c374e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3ee7534af76ac66d693c567fc1649a6c85206b0356f6b70dedf9af0391348eee"
+        },
+        "nonvacuity": "The ascending rooted cycle qualifies for every positive n and k ≥ 3, since the cycle is circularly increasing and its one-line word has decreasing subsequences of length at most two.",
+        "preparer": "site-publication-1374fbacd9d53245e8c85647ca1477e28ef75005",
+        "reviewer": "site-review-qOohVNWwRCTLI59X-idFFjgZ3rzARBrL9RtvSLIavyE",
+        "source_sha256": "987cc27df377025583eb4222426057bf5568ee1101ede3ef65a2ea0170b7f789",
+        "target_digest": "7c4056f868968b603d07f9de48206a831abd1f04d6ee08326391776518cbc8d5"
+      },
       "source": {
         "authors": [
           "Kassie Archer",
@@ -38,7 +62,7 @@
         "revision": "1374fbacd9d53245e8c85647ca1477e28ef75005",
         "sha256": "987cc27df377025583eb4222426057bf5568ee1101ede3ef65a2ea0170b7f789"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7c4056f868968b603d07f9de48206a831abd1f04d6ee08326391776518cbc8d5"
     }
   }
