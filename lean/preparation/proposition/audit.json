@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 1 the only label is reached from itself with index zero, so the singleton identity is a single cycle.",
+      "clause": "directed-single-cycle",
+      "conclusion": "Starting Lean's iterate word at the label zero gives the paper's C(π) after relabeling, and the other starts recover its cyclic rotations.",
+      "definitions": "Subtracting one from labels identifies the paper's ordered set [n] with Fin n. cycleWord evaluates the i-th iterate of the directed successor map.",
+      "dependencies": "Equiv.Perm supplies injectivity and surjectivity, and Function.iterate composes the actual successor on Fin n.",
+      "hypotheses": "The input is a bijection of Fin n. For positive n, the orbit relation reaches all n labels in the first n steps exactly when the permutation has a single orbit.",
+      "nonvacuity": "The successor that adds one cyclically modulo n exhibits a single orbit at every positive length.",
+      "quantifiers": "Section 1, p. 1, takes a single cycle on the labels 1 through n. Lean quantifies over all starting and visited labels and over the first n iterate indices.",
+      "scope_and_credit": "The single-cycle and orbit conventions come from Archer, Borsh, Bridges, Graves and Jeske in §1, p. 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A length-one decreasing pattern occurs as soon as n is positive. If k exceeds n, a strictly increasing selection of k positions is impossible.",
+      "clause": "classical-one-line-decrease",
+      "conclusion": "Negating existence of the selected positions is equivalent to avoiding δ_k in the one-line word defined in §1, p. 1.",
+      "definitions": "StrictMono preserves the order of the selected positions and StrictAnti compares the values of π at those positions in strictly decreasing order.",
+      "dependencies": "Only the ordinary linear orders on Fin k and Fin n and evaluation of π enter the one-line membership condition.",
+      "hypotheses": "The two strict inequalities select an ordinary subsequence and permit gaps. The value order is preserved by translating labels by one.",
+      "nonvacuity": "For n ≥ 2 the increasing rooted cycle has one-line word 2 through n followed by 1 and has longest decreasing subsequence of length two.",
+      "quantifiers": "Section 3, p. 13, uses the decreasing pattern of length k. An occurrence is witnessed by a map on the k ordered positions in Fin k.",
+      "scope_and_credit": "This is the variable one-line pattern of §3 and §4. The three sequence conjectures in §4 each use a fixed one-line pattern.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n below four there are no increasing quadruples. The rooted word (1,3,2,5,4) has a 321-free tail, so its rooted presentation avoids 1432. In the rotation (2,5,4,1,3) the subsequence (2,5,4,3) has ranks 1,4,3,2, so the all-rotations condition excludes that cycle.",
+      "clause": "all-rotations-and-ranks",
+      "conclusion": "Forbidding the rank chain for all starts and selections is the condition in §4, p. 15, that every rotation avoid 1432.",
+      "definitions": "At positions a, b, c, d in increasing order, the value chain w a < w d < w c < w b assigns ranks 1, 4, 3, 2 in reading order.",
+      "dependencies": "Orbit iteration encodes the rotations without any external avoidance predicate. Inverting a permutation reverses the cycle and preserves avoidance of the self-inverse pattern δ_k.",
+      "hypotheses": "A single cycle visits each starting label exactly once in its rooted word. Starting there follows the same directed cycle and is precisely the corresponding cut.",
+      "nonvacuity": "Every rotation of the ascending circular word has its four selected values in circularly increasing order, and 1432 is outside that cyclic pattern orbit.",
+      "quantifiers": "Section 3, p. 13, calls for every cyclic rotation. The universal start ranges over all n labels, and the four selected positions range over Fin n.",
+      "scope_and_credit": "Under inverse, reverse(1432) is 2341, a rotation of 1234, which explains the equivalent representative at §3, p. 13.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The singleton contributes once where its one-line pattern length exceeds one. Starting an orbit at a different label creates no additional counted object.",
+      "clause": "count-and-positive-parameters",
+      "conclusion": "Nat.card of the subtype is the cardinality a°_{n,k}(1432) from §3, p. 13. Indexing over permutations counts each directed cycle once.",
+      "definitions": "The subtype contains one object for each bijection of Fin n satisfying single-cycle, one-line avoidance and all-rotations avoidance.",
+      "dependencies": "Finiteness follows from the finite carrier and the finite permutation type. Nat.card of this subtype thus denotes an ordinary finite cardinality.",
+      "hypotheses": "All three conditions must hold simultaneously. The ambient permutation type is finite and its labels are exactly the intended ordered set.",
+      "nonvacuity": "The ascending cycle witnesses every positive n when k is at least three, and the singleton witnesses n = 1 and k = 2.",
+      "quantifiers": "The count has two natural parameters, and wishpool_target_prop covers every pair with n ≥ 1 and k ≥ 1, as in the enumeration of §3 and §4.",
+      "scope_and_credit": "The five authors pose the exact enumeration in §4, p. 15. The frozen target proposes a value for each requested pair.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the unique word contains 1, has no inversion, and has no quadruple, giving respectively zero and one.",
+      "clause": "length-one-and-two",
+      "conclusion": "These arguments force zero at k = 1 and the indicator of n = 1 at k = 2, which are the first two displayed entries.",
+      "definitions": "For k = 2 the forbidden pattern is a strict inversion. An increasing bijection of a finite chain is the identity.",
+      "dependencies": "Only finiteness of the ordered permutation domain and the ordinary order definition of classical avoidance are used in these cases.",
+      "hypotheses": "With n positive a singleton subsequence exists. For k = 2, the identity has a single orbit exactly when there is a singleton label set.",
+      "nonvacuity": "The value one is attained by the singleton identity. At n = 2 the only single cycle has an inversion.",
+      "quantifiers": "The first two formula branches apply uniformly in each positive n for k equal to one or two.",
+      "scope_and_credit": "The two small-pattern cases follow directly from the conventions in §1 of the fixed preprint and the 1432 scope in §4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 and n = 2 there is one cycle and both patterns are too long. At n = 3 both candidate branches give two.",
+      "clause": "length-three-and-four-candidate",
+      "conclusion": "Taking t = m² or t = 3m gives exactly the quadratic and power-of-two candidate branches displayed in the frozen manuscript.",
+      "definitions": "Natural subtraction n minus two computes m = max(0,n−2). For a nonnegative integer t, floor((t+1)/2) equals the ceiling of t/2.",
+      "dependencies": "The Lean branches use arithmetic on naturals and prove no enumerative equality by their definition. The full equality remains the proposition to settle.",
+      "hypotheses": "At n ≥ 3 the subtraction stays nonnegative. At n = 3 the two terms are 4 and 2, and each following step raises the power of two by at least four and the rounded linear term by at most two.",
+      "nonvacuity": "The ascending cycle is admissible for both k values at every positive n. The two rooted cycles on three labels are both admissible.",
+      "quantifiers": "The k = 3 branch ranges over every positive n. For k = 4 the guards n ≤ 2 and n ≥ 3 partition the positive lengths.",
+      "scope_and_credit": "The 2024 preprint poses the enumeration without these expressions. Both formulas are credited as candidates formulated for this entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1, 2, 3 the last branch evaluates to 1, 1, 2. These equal the single-cycle counts when both avoidance constraints are vacuous on those lengths.",
+      "clause": "large-k-candidate-and-full-equality",
+      "conclusion": "As a circular-only count, the formula follows from rooting at the minimum, reversing the tail and applying ascending_count at size n−1. The frozen proposition asks for the combined count in the entire large-k range.",
+      "definitions": "The binomial term vanishes for n below three. For n ≥ 2 the sum of the constant, linear, quadratic and cubic terms of 2^n is at least 2n + choose(n,3), since choose(n,2) ≥ n−1. The subtraction is also nonnegative at n = 1.",
+      "dependencies": "The fixed all_cuts_iff_cycle_avoidance and ascending_count give the unrestricted circular count. After rooting at 1 the tail avoids 321 and 2143, whose reversals are 123 and 3412. The imports of the frozen target are Mathlib only.",
+      "hypotheses": "The one-line restriction is automatic for k > n. At k = n ≥ 5 the only permutation containing δ_n is reversal, which has more than one orbit. A uniform bound of four on decreasing subsequences is the remaining mathematical requirement in the range 5 ≤ k < n.",
+      "nonvacuity": "For every positive n the ascending cycle satisfies both restrictions when k ≥ 5. The subrange 5 ≤ k < n starts at n = 6 and k = 5, where avoiding δ_k can constrain single cycles.",
+      "quantifiers": "The last branch gives the same candidate value for every k ≥ 5 and positive n, and the final proposition asserts equality for all positive pairs.",
+      "scope_and_credit": "§3, p. 13, and §4, p. 15, credit the original enumeration question to the five preprint authors. The separate circular count is the scope of the cited TrureTuring declarations.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3ee7534af76ac66d693c567fc1649a6c85206b0356f6b70dedf9af0391348eee",
+  "repository": "lean4human/L4H-20261209-055011-1ED7-ArcherCyclicDecreasing1432AllRotationsCount",
+  "reviewer_operation": "site-review-qOohVNWwRCTLI59X-idFFjgZ3rzARBrL9RtvSLIavyE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed preprint defines the counted class in §1 and §3 and poses the 1432 exception in §4, p. 15. Every condition and both positive parameters occur in the frozen Lean target. The candidate equality would answer the full enumeration on that domain. The fixed declarations justify the circular-only count, which is also the simultaneous count when the one-line restriction is automatic. The simultaneous formula is credited to the entry and remains a candidate.",
+  "source_digest": "987cc27df377025583eb4222426057bf5568ee1101ede3ef65a2ea0170b7f789",
+  "target_id": "proposition"
+}
