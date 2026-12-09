@@ -9,5 +9,37 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-055011-1ED7-ArcherCyclicDecreasing1432AllRotationsCount",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a^\\circ_{n,k}(1432)$ count permutations $\\pi$ of $\\{1,\\ldots,n\\}$ that consist of a single $n$-cycle, avoid $\\delta_k=k(k-1)\\cdots 21$ in the one-line word $\\pi(1)\\cdots\\pi(n)$, and avoid $1432$ in every cyclic rotation of their cycle word. The cycle word is $(1,\\pi(1),\\ldots,\\pi^{n-1}(1))$.\n\nDetermine $a^\\circ_{n,k}(1432)$ for all positive integers $n$ and $k$. The Lean target asks for the following candidate closed form for the enumeration, with $m=\\max\\{0,n-2\\}$.\n\n$$\na^\\circ_{n,k}(1432)=\n\\begin{cases}\n0 & k=1,\\\\\n\\mathbf{1}_{\\{n=1\\}} & k=2,\\\\\n1+\\left\\lceil m^2/2\\right\\rceil & k=3,\\\\\n1 & k=4,\\ n\\le 2,\\\\\n2^{n-1}-\\left\\lceil 3m/2\\right\\rceil & k=4,\\ n\\ge 3,\\\\\n2^n+1-2n-\\binom{n}{3} & k\\ge 5.\n\\end{cases}\n$$",
+          "title": "Cyclic permutations avoiding a decreasing pattern in one-line notation and 1432 in every cycle rotation",
+          "value": "This enumeration measures how bounding the longest decreasing subsequence in one-line notation refines the circular 1432-avoidance class. It would complete the length-four cases considered up to symmetry in Section 3."
+        },
+        "zh": {
+          "statement": "令 $a^\\circ_{n,k}(1432)$ 为 $\\{1,\\ldots,n\\}$ 上满足下列条件的置换 $\\pi$ 的个数。$\\pi$ 由一个长度为 $n$ 的循环构成，单行表示 $\\pi(1)\\cdots\\pi(n)$ 规避递减模式 $\\delta_k=k(k-1)\\cdots 21$，且循环表示 $(1,\\pi(1),\\ldots,\\pi^{n-1}(1))$ 的每个循环旋转都规避 $1432$。\n\n求所有正整数 $n,k$ 对应的 $a^\\circ_{n,k}(1432)$。Lean 目标采用以下候选闭式，其中 $m=\\max\\{0,n-2\\}$。\n\n$$\na^\\circ_{n,k}(1432)=\n\\begin{cases}\n0 & k=1,\\\\\n\\mathbf{1}_{\\{n=1\\}} & k=2,\\\\\n1+\\left\\lceil m^2/2\\right\\rceil & k=3,\\\\\n1 & k=4,\\ n\\le 2,\\\\\n2^{n-1}-\\left\\lceil 3m/2\\right\\rceil & k=4,\\ n\\ge 3,\\\\\n2^n+1-2n-\\binom{n}{3} & k\\ge 5.\n\\end{cases}\n$$",
+          "title": "枚举单行表示规避递减模式且循环表示的每个旋转都规避 1432 的循环置换",
+          "value": "该计数刻画单行表示的最长递减子序列长度上界如何细分循环规避 1432 的置换类，并补全原文第 3 节按对称性归并后的长度四模式情形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Kassie Archer",
+          "Ethan Borsh",
+          "Jensen Bridges",
+          "Christina Graves",
+          "Millie Jeske"
+        ],
+        "locator": "Section 4, Open Questions, p. 15, second question in the first paragraph, ending “with the exception of τ = 1432, which also remains open.” Section 3, p. 13, defines the counts and gives the equivalent representative τ = 1234.",
+        "path": "README.md",
+        "prior_credit": "Archer, Borsh, Bridges, Graves and Jeske ask in §4 for the count for every length of the decreasing pattern. The displayed simultaneous enumeration is a candidate formulated for this entry. The two cited TrureTuring results give the count after dropping the one-line restriction. The one-line decreasing subsequence bound and its refinements are the remaining proof obligations for this candidate.",
+        "revision": "1374fbacd9d53245e8c85647ca1477e28ef75005",
+        "sha256": "987cc27df377025583eb4222426057bf5568ee1101ede3ef65a2ea0170b7f789"
+      },
+      "state": "preparing",
+      "target_digest": "7c4056f868968b603d07f9de48206a831abd1f04d6ee08326391776518cbc8d5"
+    }
+  }
 }
